@@ -1,0 +1,26 @@
+catalog: nist-sp-800-53-rev5
+rules:
+  - name: nessus-technical-scan
+    match: "*.nessus,nessus,nessus-scan.csv"
+    controls: [AC-2, AU-2, AU-6, SI-2]
+    reason: "Nessus scanner output is an explicit technical signal for account, audit, and flaw review."
+  - name: trivy-vulnerability-results
+    match: "trivy,*.trivy.json,trivy-results.json"
+    controls: [CM-6, RA-5, SI-2]
+    reason: "Trivy results identify configuration and vulnerability-management evidence."
+  - name: sarif-security-results
+    match: "*.sarif,sarif"
+    controls: [CM-6, RA-5, SI-2]
+    reason: "SARIF results provide portable static-analysis or security-scanning evidence."
+  - name: access-review-tracker
+    match: "access-review,*.xlsx,*.csv"
+    controls: [AC-2, AC-3, IA-2]
+    reason: "An access review tracker records account, privilege, and authentication review evidence."
+  - name: logging-policy
+    match: "logging,*.pdf"
+    controls: [AU-2, AU-3, AU-12]
+    reason: "Logging and audit policy text describes event selection, content, and generation."
+  - name: incident-response-notes
+    match: "incident,*.md,*.log"
+    controls: [IR-4, IR-8]
+    reason: "Incident-response notes provide a reviewable signal for handling and planning."

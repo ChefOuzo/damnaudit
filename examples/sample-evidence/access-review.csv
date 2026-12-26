@@ -1,0 +1,3 @@
+account,owner,last_reviewed,privileged
+svc-backup,operations,2026-12-01,true
+analyst-01,security,2026-12-01,false

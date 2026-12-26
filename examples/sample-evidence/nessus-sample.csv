@@ -1,0 +1,3 @@
+plugin_id,severity,host,description
+19506,info,example-host,Operating system identification
+11219,low,example-host,SSL certificate expiry review

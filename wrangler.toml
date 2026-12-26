@@ -1,0 +1,6 @@
+# Pages configuration for the standalone DamnAudit landing page.
+# Creating or deploying the Cloudflare project is intentionally separate.
+name = "damnaudit"
+account_id = "e7fbc536c83b7e68f739e929eca4e2b9"
+pages_build_output_dir = "web"
+compatibility_date = "2026-12-01"

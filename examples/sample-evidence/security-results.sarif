@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": { "driver": { "name": "DamnAudit sample scanner" } },
+      "results": [
+        {
+          "ruleId": "sample-hardcoded-value",
+          "level": "warning",
+          "message": { "text": "Synthetic result for local mapping tests." },
+          "locations": [{ "physicalLocation": { "artifactLocation": { "uri": "example.go" } } }]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+plugin_id,severity,host,description
+19506,medium,workstation-01,Operating system information
+11219,low,server-01,SSH configuration review

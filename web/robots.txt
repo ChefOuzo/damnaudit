@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://damnaudit.pages.dev/sitemap.xml

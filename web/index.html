@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DamnAudit is a free, offline, open-source tool that turns messy scans, spreadsheets, PDFs, and logs into mapped NIST evidence, gap reports, and OSCAL Assessment Results.">
+  <link rel="canonical" href="https://damnaudit.pages.dev/">
+  <meta property="og:title" content="DamnAudit — Offline evidence to OSCAL packager">
+  <meta property="og:description" content="Make the required paperwork suck less with an offline, reviewable evidence packager for NIST and FedRAMP work.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damnaudit.pages.dev/">
+  <meta name="theme-color" content="#111716">
+  <title>DamnAudit — Offline evidence to OSCAL packager</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="DamnAudit home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M7 3.5h12.7L25 8.8v19.7H7z" fill="none" stroke="currentColor" stroke-width="1.7" />
+          <path d="M19.7 3.5v5.3H25M10.5 13h11M10.5 17h11M10.5 21h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="m21.2 21.2 2.3 2.3 4.3-5" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>DamnAudit</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#pipeline">How it works</a>
+        <a href="#commands">Commands</a>
+        <a href="#boundary">Boundaries</a>
+        <a class="nav-action" href="https://github.com/YOUR_USERNAME/damnaudit" target="_blank" rel="noopener">Star the repo <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero shell" id="top">
+      <div class="hero-copy">
+        <p class="hero-tagline">Make the required paperwork suck less.</p>
+        <h1>Make the evidence pack without the guesswork.</h1>
+        <p class="hero-lede">DamnAudit turns scanner output, trackers, PDFs, logs, and notes into a reviewable NIST SP 800-53 assessment package — on the machine where the evidence already lives.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#pipeline">See the pipeline <span aria-hidden="true">↓</span></a>
+          <a class="text-action" href="#commands">View the CLI shape <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-note">MVP surface · illustrative data only · no hosted account required</p>
+      </div>
+
+      <div class="run-sheet" aria-label="Illustrative DamnAudit run">
+        <div class="run-sheet-top">
+          <div>
+            <p class="micro-label">illustrative run / 004</p>
+            <p class="run-title">moderate-baseline</p>
+          </div>
+          <span class="status-stamp"><span class="status-dot"></span> local only</span>
+        </div>
+        <div class="run-meta">
+          <span><b>input</b> evidence/</span>
+          <span><b>fingerprint</b> 8f31…a20c</span>
+          <span><b>output</b> OSCAL JSON</span>
+        </div>
+        <div class="evidence-map" id="evidence-map">
+          <div class="map-head"><span>evidence</span><span>explicit mapping</span><span>state</span></div>
+          <div class="map-row" data-evidence-row>
+            <span class="file-name"><span class="file-icon">N</span> scanner-report.nessus</span>
+            <span class="control-link"><span class="control-id">AC-2</span> Account Management</span>
+            <span class="row-state mapped">mapped</span>
+          </div>
+          <div class="map-row" data-evidence-row>
+            <span class="file-name"><span class="file-icon">C</span> access-review.csv</span>
+            <span class="control-link"><span class="control-id">AU-6</span> Audit Record Review</span>
+            <span class="row-state mapped">mapped</span>
+          </div>
+          <div class="map-row" data-evidence-row>
+            <span class="file-name"><span class="file-icon">M</span> incident-log.md</span>
+            <span class="control-link"><span class="control-id">SI-2</span> Flaw Remediation</span>
+            <span class="row-state partial">partial</span>
+          </div>
+          <div class="map-row map-row-muted" data-evidence-row>
+            <span class="file-name"><span class="file-icon">?</span> 2 unmapped files</span>
+            <span class="control-link">review queue</span>
+            <span class="row-state missing">flagged</span>
+          </div>
+        </div>
+        <div class="run-output">
+          <div>
+            <p class="micro-label">assessment results</p>
+            <p class="output-file">assessment-results.json</p>
+          </div>
+          <span class="output-badge">deterministic</span>
+        </div>
+        <div class="sheet-foot"><span>sha256 fingerprints</span><span>human-reviewable</span><span>no network</span></div>
+      </div>
+    </section>
+
+    <section class="boundary-strip shell" aria-label="Product boundaries">
+      <div><strong>100% offline</strong><span>air-gap friendly by design</span></div>
+      <div><strong>Deterministic output</strong><span>same inputs, same package</span></div>
+      <div><strong>Explicit mappings</strong><span>no opaque compliance score</span></div>
+    </section>
+
+    <section class="section shell why-section" id="why">
+      <div class="section-intro">
+        <h2>Why this exists: the evidence is already there.</h2>
+        <p>Government and contractor teams already have the scans, spreadsheets, PDFs, logs, and notes. The missing piece is an offline way to turn that mess into mapped controls, gap lists, and valid OSCAL without uploading sensitive material or adopting another SaaS workflow.</p>
+        <p class="why-callout">DamnAudit removes mandatory friction. It does not invent a new habit.</p>
+      </div>
+    </section>
+
+    <section class="section shell" id="pipeline">
+      <div class="section-intro">
+        <h2>Four moves from a messy folder to an explainable result.</h2>
+        <p>Every stage leaves a local artifact you can inspect, diff, archive, or hand to the person who has to sign off.</p>
+      </div>
+      <div class="pipeline-list">
+        <article class="pipeline-step">
+          <div><h3>Ingest what you already have.</h3><p>Point DamnAudit at a directory or paths. It catalogs common scanner formats, CSV trackers, logs, Markdown, JSON, and text — then fingerprints every file.</p></div>
+          <code>evidence/ → catalog.json</code>
+        </article>
+        <article class="pipeline-step">
+          <div><h3>Map it where a reviewer can see why.</h3><p>Built-in NIST SP 800-53 Rev. 5 mappings cover the common technical families. YAML overrides keep your local logic explicit and reviewable.</p></div>
+          <code>mapping.json → AC-2</code>
+        </article>
+        <article class="pipeline-step">
+          <div><h3>Call out gaps before the meeting does.</h3><p>See missing, weak, partial, and unmapped evidence against a Low, Moderate, High, or custom baseline — without collapsing the answer into one mystery number.</p></div>
+          <code>gaps.md → 3 flagged</code>
+        </article>
+        <article class="pipeline-step">
+          <div><h3>Export an OSCAL package you can defend.</h3><p>Generate Assessment Results with observations, findings, metadata, and evidence links back to local hashes or relative paths. Then diff the next run.</p></div>
+          <code>results.json → OSCAL</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="commands">
+      <div class="shell command-layout">
+        <div class="section-intro dark-intro">
+          <h2>Run the whole assessment pipeline from your local shell.</h2>
+          <p>The CLI is the primary interface. A future local web UI can sit on top; the evidence path never needs to leave the machine.</p>
+          <a class="button button-light" href="#start">Follow the build <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="terminal" aria-label="DamnAudit command example">
+          <div class="terminal-bar"><span class="terminal-dot orange"></span><span class="terminal-dot blue"></span><span class="terminal-dot paper"></span><span class="terminal-title">damnaudit / local shell</span></div>
+          <pre><span class="prompt">$</span> damnaudit init
+<span class="terminal-muted">created .damnaudit/ and evidence/</span>
+
+<span class="prompt">$</span> damnaudit ingest ./evidence
+<span class="terminal-ok">✓</span> 18 evidence files fingerprinted
+
+<span class="prompt">$</span> damnaudit map --baseline fedramp-moderate
+<span class="terminal-ok">✓</span> 42 mappings evaluated
+<span class="terminal-warn">!</span> 3 controls need review
+
+<span class="prompt">$</span> damnaudit oscal --output results/
+<span class="terminal-ok">✓</span> results/assessment-results.json
+
+<span class="prompt">$</span> damnaudit diff
+<span class="terminal-add">+ access-review.csv</span>
+<span class="terminal-change">~ SI-2 mapping: partial → mapped</span>
+<span class="terminal-remove">- baseline-notes.txt</span>
+
+<span class="prompt">$</span> damnaudit all          <span class="terminal-muted"># full pipeline</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell demo-section" id="boundary">
+      <div class="section-intro">
+        <h2>Review the run instead of trusting a magic score.</h2>
+        <p>DamnAudit is meant to make mandatory paperwork easier to inspect. The page below is a synthetic run so you can see the states the product will expose without mistaking a demo for compliance evidence.</p>
+      </div>
+      <div class="demo-console">
+        <div class="console-tabs" role="group" aria-label="Illustrative run views">
+          <button class="console-tab is-active" type="button" data-view="evidence" aria-pressed="true">Evidence map</button>
+          <button class="console-tab" type="button" data-view="gaps" aria-pressed="false">Gap report</button>
+          <button class="console-tab" type="button" data-view="diff" aria-pressed="false">Run diff</button>
+          <button class="console-tab" type="button" data-view="oscal" aria-pressed="false">OSCAL snippet</button>
+        </div>
+        <div class="console-view" data-panel="evidence">
+          <div class="console-heading"><div><span class="console-label">run 004 / evidence map</span><h3>Files become reviewable links.</h3></div><span class="console-count">04 rows</span></div>
+          <div class="console-table">
+            <div class="console-row console-row-head"><span>source</span><span>fingerprint</span><span>control / rationale</span><span>status</span></div>
+            <div class="console-row"><span>scanner-report.nessus</span><span class="mono">9d4e…a20c</span><span><b>AC-2</b> account inventory matches scan output</span><span class="console-status good">mapped</span></div>
+            <div class="console-row"><span>access-review.csv</span><span class="mono">c712…8f11</span><span><b>AU-6</b> monthly review records are present</span><span class="console-status good">mapped</span></div>
+            <div class="console-row"><span>incident-log.md</span><span class="mono">21ab…4c90</span><span><b>SI-2</b> remediation notes lack closure proof</span><span class="console-status warn">partial</span></div>
+          </div>
+        </div>
+        <div class="console-view is-hidden" data-panel="gaps" aria-hidden="true">
+          <div class="console-heading"><div><span class="console-label">run 004 / gap report</span><h3>Missing is a result, too.</h3></div><span class="console-count console-count-warn">03 flagged</span></div>
+          <div class="gap-list">
+            <div class="gap-row"><span class="gap-control">IA-2</span><div><strong>Identification &amp; Authentication</strong><p>No evidence found for privileged account MFA.</p></div><span class="console-status missing">missing</span></div>
+            <div class="gap-row"><span class="gap-control">CM-8</span><div><strong>System Component Inventory</strong><p>Two files could not be linked to a control without a configured override.</p></div><span class="console-status warn">unmapped</span></div>
+            <div class="gap-row"><span class="gap-control">SC-7</span><div><strong>Boundary Protection</strong><p>Policy text is present, but implementation evidence is weak.</p></div><span class="console-status warn">partial</span></div>
+          </div>
+        </div>
+        <div class="console-view is-hidden" data-panel="diff" aria-hidden="true">
+          <div class="console-heading"><div><span class="console-label">run 004 → run 005 / diff</span><h3>See exactly what changed.</h3></div><span class="console-count console-count-blue">03 changes</span></div>
+          <div class="diff-list">
+            <div class="diff-row diff-add"><span>+</span><div><strong>access-review.csv</strong><p>New evidence fingerprint added to the catalog.</p></div><code>c712…8f11</code></div>
+            <div class="diff-row diff-change"><span>~</span><div><strong>SI-2 mapping</strong><p>Evidence state changed from partial to mapped.</p></div><code>21ab…4c90</code></div>
+            <div class="diff-row diff-remove"><span>−</span><div><strong>baseline-notes.txt</strong><p>Evidence removed; related control links are now flagged.</p></div><code>4a10…c012</code></div>
+          </div>
+        </div>
+        <div class="console-view is-hidden" data-panel="oscal" aria-hidden="true">
+          <div class="console-heading"><div><span class="console-label">run 004 / OSCAL output</span><h3>Export the package, then inspect it.</h3></div><span class="console-count console-count-blue">JSON 1.1.2</span></div>
+          <pre class="oscal-snippet"><code>{
+  "assessment-results": {
+    "metadata": { "title": "DamnAudit Assessment Results", "version": "1.0.0" },
+    "results": [{
+      "title": "Evidence package run",
+      "findings": [{ "control-id": "AC-2", "state": "satisfied" }],
+      "observations": [{ "evidence-hash": "9d4e…a20c" }]
+    }]
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell principles-section" id="principles">
+      <div class="section-intro">
+        <h2>The rules are part of the product.</h2>
+        <p>These are not marketing promises. They are the boundaries the implementation has to keep when the tool grows.</p>
+      </div>
+      <ul class="principles-list">
+        <li><strong>Offline / air-gapped</strong><span>Evidence stays on the machine running the command.</span></li>
+        <li><strong>No external AI or telemetry</strong><span>No API keys, phone-home behavior, or hidden provider dependency.</span></li>
+        <li><strong>Deterministic</strong><span>The same inputs produce the same package and the same diff.</span></li>
+        <li><strong>Explicit mappings</strong><span>Every control link has a reason a reviewer can inspect and override.</span></li>
+        <li><strong>Free and open source</strong><span>MIT-licensed local core; hosted operation is not required.</span></li>
+      </ul>
+    </section>
+
+    <section class="start-section" id="start">
+      <div class="shell start-layout">
+        <div>
+          <h2 id="repo">Build in public. Use it when it is useful.</h2>
+          <p>DamnAudit starts as a free, open-source local CLI. The first release is being shaped around the files contractors already receive, the baselines they already discuss, and the output reviewers already need.</p>
+        </div>
+        <div class="start-note">
+          <span class="note-pin" aria-hidden="true"></span>
+          <p class="micro-label">project boundary</p>
+          <p>The local repository scaffold is ready. The public GitHub URL is intentionally not hard-coded until the owner creates the remote repository. This stays local, uses no API key or external AI, and never stands in for compliance judgment.</p>
+          <a class="button button-light" href="https://github.com/YOUR_USERNAME/damnaudit" target="_blank" rel="noopener">Open the GitHub repo <span aria-hidden="true">↗</span></a>
+          <a class="text-action dark-action" href="#top">Back to the top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand"><span class="footer-mark">DA</span><span><strong>DamnAudit</strong><small>offline evidence tooling · MIT license</small></span></div>
+      <p>Early surface for a tool that keeps mandatory paperwork explainable.</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+damnaudit
+damnaudit.exe
+*.exe
+*.test
+results/
+.damnaudit/
+dist/
+.wrangler/
+*.oscal.json
+coverage.out
+.DS_Store
+.idea/
+.vscode/
+*.swp

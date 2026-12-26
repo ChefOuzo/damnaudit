@@ -1,0 +1,20 @@
+{
+  "ArtifactName": "example-service",
+  "ArtifactType": "container",
+  "Results": [
+    {
+      "Target": "example-service (debian 12.5)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2099-0001",
+          "PkgName": "example-package",
+          "InstalledVersion": "1.0.0",
+          "Severity": "LOW",
+          "Status": "affected"
+        }
+      ]
+    }
+  ]
+}

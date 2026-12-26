@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Agentmap: https://damnaudit.pages.dev/.well-known/ard.json
 Sitemap: https://damnaudit.pages.dev/sitemap.xml

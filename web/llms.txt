@@ -1,0 +1,18 @@
+# DamnAudit
+
+> Make the required paperwork suck less.
+
+## Summary
+
+DamnAudit is a free, offline, open-source evidence packager for government teams and contractors. It catalogs local evidence, creates explicit NIST SP 800-53 mappings, identifies review gaps, emits OSCAL Assessment Results JSON, and diffs the next run.
+
+## Boundaries
+
+- Evidence stays on the local machine running the CLI.
+- The project has no account, hosted evidence store, external AI, telemetry, or runtime API.
+- The landing page contains illustrative data; CLI output is the source of truth.
+
+## Links
+
+- [Homepage](https://damnaudit.pages.dev/)
+- [GitHub repository](https://github.com/ChefOuzo/damnaudit)

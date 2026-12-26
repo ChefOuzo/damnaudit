@@ -1,0 +1,16 @@
+{
+  "specVersion": "0.91",
+  "host": "https://damnaudit.pages.dev",
+  "entries": [
+    {
+      "identifier": "urn:air:damnaudit.pages.dev:landing",
+      "displayName": "DamnAudit offline evidence packager",
+      "type": "text/html",
+      "url": "https://damnaudit.pages.dev/",
+      "representativeQueries": [
+        "How does DamnAudit package offline evidence?",
+        "How does DamnAudit map evidence to NIST controls?"
+      ]
+    }
+  ]
+}

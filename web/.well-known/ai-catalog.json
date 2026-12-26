@@ -5,8 +5,8 @@
     {
       "identifier": "urn:air:damnaudit.pages.dev:landing",
       "displayName": "DamnAudit offline evidence packager",
-      "type": "text/html",
-      "url": "https://damnaudit.pages.dev/",
+      "type": "application/agent-skills+md",
+      "url": "https://damnaudit.pages.dev/agent-skill.md",
       "representativeQueries": [
         "How does DamnAudit package offline evidence?",
         "How does DamnAudit map evidence to NIST controls?"

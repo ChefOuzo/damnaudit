@@ -99,10 +99,10 @@ Issues and pull requests are welcome. Keep the offline guarantee sacred, preserv
 
 ## GitHub and Cloudflare Pages handoff
 
-Project home: [github.com/YOUR_USERNAME/damnaudit](https://github.com/YOUR_USERNAME/damnaudit). Replace `YOUR_USERNAME` after creating the remote repository, then:
+Project home: [github.com/ChefOuzo/damnaudit](https://github.com/ChefOuzo/damnaudit). After creating the remote repository, push it with:
 
 ```bash
-git remote add origin https://github.com/YOUR_USERNAME/damnaudit.git
+git remote add origin https://github.com/ChefOuzo/damnaudit.git
 git add .
 git commit -m "Initial DamnAudit project"
 git branch -M main
